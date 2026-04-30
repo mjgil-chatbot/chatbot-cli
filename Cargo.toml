@@ -1,0 +1,54 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/chatbot-cli",
+  "crates/chatbot-config",
+  "crates/chatbot-core",
+  "crates/chatbot-tools",
+  "crates/chatbot-safety",
+  "crates/chatbot-context",
+  "crates/chatbot-state",
+  "crates/chatbot-protocol",
+  "crates/chatbot-skills",
+  "crates/chatbot-tui",
+  "crates/chatbot-web",
+  "crates/chatbot-mcp",
+  "crates/chatbot-provider-api",
+  "crates/chatbot-provider-catalog",
+  "crates/chatbot-provider-claude-compat",
+  "crates/chatbot-provider-codex-compat",
+  "crates/chatbot-provider-gemini",
+  "crates/chatbot-provider-openai-compat",
+  "crates/chatbot-provider-bedrock",
+  "crates/chatbot-provider-azure",
+  "crates/chatbot-provider-vertex",
+  "crates/chatbot-runtime",
+  "crates/chatbot-system",
+  "eval",
+  "tests/support",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+authors = ["chatbot-cli team"]
+license = "0BSD"
+repository = "https://github.com/mjgil-chatbot/chatbot-cli"
+homepage = "https://github.com/mjgil-chatbot/chatbot-cli"
+description = "A vendor-neutral, Rust-first terminal coding agent"
+
+[workspace.metadata.release]
+shared-version = true
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+clap_complete = "4.5"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

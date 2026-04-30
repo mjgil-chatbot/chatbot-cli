@@ -1,0 +1,5 @@
+# Workspace Clippy Configuration
+#
+# Lint rules for chatbot workspace
+
+msrv = "1.80"

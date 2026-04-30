@@ -1,0 +1,21 @@
+[package]
+name = "chatbot-provider-bedrock"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description.workspace = true
+
+[dependencies]
+chatbot-provider-api = { path = "../chatbot-provider-api" }
+anyhow = "1"
+thiserror = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+async-trait = "0.1"
+
+[dev-dependencies]
+tempfile = "3"

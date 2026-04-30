@@ -1,0 +1,51 @@
+[package]
+name = "chatbot-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "chatbot"
+path = "src/main.rs"
+
+[dependencies]
+chatbot-core = { path = "../chatbot-core" }
+chatbot-context = { path = "../chatbot-context" }
+chatbot-skills = { path = "../chatbot-skills" }
+chatbot-mcp = { path = "../chatbot-mcp" }
+chatbot-models = { path = "../chatbot-models" }
+chatbot-runtime = { path = "../chatbot-runtime" }
+chatbot-safety = { path = "../chatbot-safety" }
+chatbot-state = { path = "../chatbot-state" }
+chatbot-protocol = { path = "../chatbot-protocol" }
+chatbot-tui = { path = "../chatbot-tui" }
+chatbot-provider-api = { path = "../chatbot-provider-api" }
+clap = { version = "4.5", features = ["derive", "env"] }
+clap_complete = "4.5"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+anyhow = "1"
+thiserror = "1"
+directories = "5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+regex = "1"
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.12", features = ["blocking"] }
+sha2 = "0.10"
+hex = "0.4"
+zip = "2"
+tar = "0.4"
+flate2 = "1"
+uuid = { version = "1", features = ["v4"] }
+async-trait = "0.1"
+
+[dev-dependencies]
+tempfile = "3"
+toml = "0.8"

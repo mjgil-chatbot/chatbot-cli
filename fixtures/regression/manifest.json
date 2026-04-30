@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "fixtures": [
+    {
+      "id": "typescript-001",
+      "name": "TypeScript Basic",
+      "path": "typescript/",
+      "language": "TypeScript",
+      "categories": ["edit", "review", "tool-use"],
+      "difficulty": "easy",
+      "description": "Basic TypeScript project with common patterns"
+    },
+    {
+      "id": "python-001",
+      "name": "Python Basic",
+      "path": "python/",
+      "language": "Python",
+      "categories": ["edit", "review"],
+      "difficulty": "easy",
+      "description": "Basic Python project with type hints"
+    },
+    {
+      "id": "rust-001",
+      "name": "Rust Basic",
+      "path": "rust/",
+      "language": "Rust",
+      "categories": ["edit", "review", "tool-use"],
+      "difficulty": "medium",
+      "description": "Rust project for testing borrow checker interactions"
+    },
+    {
+      "id": "go-001",
+      "name": "Go Basic",
+      "path": "go/",
+      "language": "Go",
+      "categories": ["edit", "review"],
+      "difficulty": "easy",
+      "description": "Basic Go project"
+    },
+    {
+      "id": "monorepo-001",
+      "name": "Monorepo Structure",
+      "path": "monorepo/",
+      "language": "Mixed",
+      "categories": ["edit", "routing"],
+      "difficulty": "hard",
+      "description": "Multi-language monorepo for testing routing decisions"
+    },
+    {
+      "id": "git-workflows-001",
+      "name": "Git Workflows",
+      "path": "git-workflows/",
+      "language": "Various",
+      "categories": ["tool-use", "review"],
+      "difficulty": "medium",
+      "description": "Repository for testing Git operations and workflows"
+    },
+    {
+      "id": "failing-tests-001",
+      "name": "Failing Tests",
+      "path": "failing-tests/",
+      "language": "Various",
+      "categories": ["edit", "tool-use"],
+      "difficulty": "medium",
+      "description": "Repository with intentionally failing tests for diagnosis"
+    }
+  ],
+  "metadata": {
+    "created": "2026-04-30",
+    "purpose": "Regression testing for chatbot-cli",
+    "maintainer": "chatbot-cli team"
+  }
+}
