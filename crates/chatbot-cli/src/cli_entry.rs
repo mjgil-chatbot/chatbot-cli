@@ -136,7 +136,11 @@ pub fn run_cli() -> i32 {
             let mut doctor = crate::doctor::Doctor::new();
             doctor.run();
             doctor.print_results();
-            0
+            if doctor.fail_count() > 0 {
+                1
+            } else {
+                0
+            }
         }
         Some(Command::Run(args)) => crate::run::execute_run_with_skills(
             &args.prompt,

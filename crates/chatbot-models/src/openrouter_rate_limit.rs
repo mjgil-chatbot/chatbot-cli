@@ -210,7 +210,7 @@ impl AttemptLog {
             .attempts
             .iter()
             .copied()
-            .filter(|t| now_ms - *t < MINUTE_MS)
+            .filter(|t| *t <= now_ms && now_ms - *t < MINUTE_MS)
             .collect();
         if recent.len() >= FREE_PER_MINUTE {
             let oldest = *recent.iter().min().expect("non-empty");
@@ -286,6 +286,15 @@ mod tests {
             classify_429("Provider returned error"),
             RateLimitKind::Upstream
         );
+    }
+
+    #[test]
+    fn future_timestamps_do_not_count_toward_the_minute_window() {
+        let mut log = AttemptLog::default();
+        for i in 0..FREE_PER_MINUTE as i64 {
+            log.record(T0 + 60_000 + i * 100);
+        }
+        assert_eq!(log.check(T0 + 1_000, None), Decision::Allow);
     }
 
     #[test]

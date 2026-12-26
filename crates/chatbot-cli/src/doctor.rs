@@ -550,6 +550,14 @@ impl Doctor {
         latest_version
     }
 
+    /// Number of failed checks; callers use this to set the exit status.
+    pub fn fail_count(&self) -> usize {
+        self.checks
+            .iter()
+            .filter(|c| c.status == CheckStatus::Fail)
+            .count()
+    }
+
     pub fn print_results(&self) {
         println!("\n=== chatbot-cli Doctor ===\n");
         for check in &self.checks {
